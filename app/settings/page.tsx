@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import Link from "next/link";
+import { SignOutButton } from "./sign-out-button";
 
 export default async function SettingsPage() {
   const supabase = createClient();
@@ -48,16 +49,7 @@ export default async function SettingsPage() {
             </Link>
           )}
         </div>
-        <form action="/api/auth/signout" method="POST">
-          <button type="button" onClick={async () => {
-            const { createClient } = await import("@/lib/supabase/client");
-            const supabase = createClient();
-            await supabase.auth.signOut();
-            window.location.href = "/";
-          }} className="text-sm text-red-400/70 hover:text-red-400 transition-colors">
-            Sign out
-          </button>
-        </form>
+        <SignOutButton />
       </div>
     </div>
   );
